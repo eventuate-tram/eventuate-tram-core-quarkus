@@ -4,7 +4,7 @@ import io.eventuate.messaging.kafka.consumer.MessageConsumerKafkaImpl;
 import io.eventuate.tram.consumer.common.MessageConsumerImplementation;
 import io.eventuate.tram.consumer.kafka.EventuateTramKafkaMessageConsumer;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 
 @Singleton
 public class EventuateTramKafkaMessageConsumerConfiguration {

@@ -1,11 +1,11 @@
 package io.eventuate.tram.quarkus.jdbc.optimistic.locking;
 
-import io.eventuate.common.jdbc.EventuateTransactionTemplate;
+import io.eventuate.common.database.jdbc.EventuateTransactionTemplate;
 import io.eventuate.tram.jdbc.optimistic.locking.common.test.AbstractTestEntityService;
 import io.eventuate.tram.jdbc.optimistic.locking.common.test.TestEntityRepository;
 
-import javax.inject.Inject;
-import javax.inject.Singleton;
+import jakarta.inject.Inject;
+import jakarta.inject.Singleton;
 
 @Singleton
 public class TestEntityServiceTransactionTemplate extends AbstractTestEntityService {

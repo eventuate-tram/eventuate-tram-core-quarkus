@@ -7,7 +7,6 @@ buildscript {
         eventuateMavenRepoUrl.split(',').each { repoUrl -> maven { url repoUrl } }
     }
     dependencies {
-        classpath "io.eventuate.plugins.gradle:eventuate-plugins-gradle-versions:$eventuatePluginsGradleVersion"
         classpath "io.eventuate.plugins.gradle:eventuate-plugins-gradle-publish:$eventuatePluginsGradleVersion"
         classpath "com.avast.gradle:gradle-docker-compose-plugin:$dockerComposePluginVersion"
     }
@@ -23,8 +22,11 @@ apply plugin: "io.eventuate.plugins.gradle.publish.EventuatePublish"
 
 allprojects {
 
-    sourceCompatibility = 1.8
-    targetCompatibility = 1.8
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(17)
+        }
+    }
 
     repositories {
         mavenCentral()
@@ -57,7 +59,7 @@ gradle.projectsEvaluated {
     }
 
     task("aggregateJavaDocsJar", type: org.gradle.api.tasks.bundling.Jar, dependsOn: project.aggregateJavaDocs) {
-        classifier = 'javadoc'
+        archiveClassifier = 'javadoc'
         from 'build/docs/javadoc'
     }
 
@@ -68,7 +70,8 @@ gradle.projectsEvaluated {
 }
 
 dockerCompose {
-    environment.put "EVENTUATE_COMMON_VERSION", eventuateCommonImageVersion
+    environment.put "EVENTUATE_COMMON_DATABASE_VERSION", eventuateCommonDatabaseImageVersion
+    environment.put "EVENTUATE_COMMON_ZOOKEEPER_VERSION", eventuateCommonZookeeperImageVersion
 
     removeOrphans = true
 
@@ -76,4 +79,14 @@ dockerCompose {
         projectName = null
         useComposeFiles = ["docker-compose-mysql.yml"]
     }
+}
+
+subprojects {
+    tasks.withType(Javadoc).configureEach {
+        dependsOn tasks.matching { it.name == 'jandex' }
+    }
+}
+
+tasks.matching { it.name == 'javadocJar' }.configureEach {
+    dependsOn tasks.matching { it.name == 'aggregateJavaDocs' }
 }

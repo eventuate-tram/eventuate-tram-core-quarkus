@@ -1,15 +1,15 @@
 package io.eventuate.tram.quarkus.consumer.jdbc;
 
-import io.eventuate.common.jdbc.EventuateJdbcStatementExecutor;
-import io.eventuate.common.jdbc.EventuateSchema;
-import io.eventuate.common.jdbc.EventuateTransactionTemplate;
-import io.eventuate.common.jdbc.sqldialect.SqlDialectSelector;
+import io.eventuate.common.database.jdbc.EventuateJdbcStatementExecutor;
+import io.eventuate.common.database.jdbc.EventuateSchema;
+import io.eventuate.common.database.jdbc.EventuateTransactionTemplate;
+import io.eventuate.common.database.jdbc.sqldialect.SqlDialectSelector;
 import io.eventuate.tram.consumer.common.DuplicateMessageDetector;
 import io.eventuate.tram.consumer.jdbc.SqlTableBasedDuplicateMessageDetector;
 import io.quarkus.arc.properties.UnlessBuildProperty;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 import java.util.Optional;
 
 @Singleton

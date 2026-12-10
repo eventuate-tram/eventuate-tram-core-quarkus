@@ -1,11 +1,11 @@
 package io.eventuate.tram.quarkus.consumer.jdbc;
 
-import io.eventuate.common.jdbc.EventuateTransactionTemplate;
+import io.eventuate.common.database.jdbc.EventuateTransactionTemplate;
 import io.eventuate.tram.consumer.common.DuplicateMessageDetector;
 import io.eventuate.tram.consumer.jdbc.TransactionalNoopDuplicateMessageDetector;
 import io.quarkus.arc.properties.IfBuildProperty;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 
 @Singleton
 public class TransactionalNoopDuplicateMessageDetectorConfiguration {

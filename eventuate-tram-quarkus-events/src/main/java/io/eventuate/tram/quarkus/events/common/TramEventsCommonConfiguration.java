@@ -4,7 +4,7 @@ import io.eventuate.tram.events.common.DefaultDomainEventNameMapping;
 import io.eventuate.tram.events.common.DomainEventNameMapping;
 import io.quarkus.arc.DefaultBean;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 
 @Singleton
 public class TramEventsCommonConfiguration {

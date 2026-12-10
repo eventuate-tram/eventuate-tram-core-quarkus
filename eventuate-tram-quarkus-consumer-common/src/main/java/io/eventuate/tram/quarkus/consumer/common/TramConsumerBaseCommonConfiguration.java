@@ -3,8 +3,8 @@ package io.eventuate.tram.quarkus.consumer.common;
 import io.eventuate.tram.consumer.common.*;
 import io.eventuate.tram.messaging.common.MessageInterceptor;
 
-import javax.enterprise.inject.Instance;
-import javax.inject.Singleton;
+import jakarta.enterprise.inject.Instance;
+import jakarta.inject.Singleton;
 import java.util.stream.Collectors;
 
 @Singleton

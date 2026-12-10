@@ -2,12 +2,12 @@ package io.eventuate.tram.quarkus.inmemory;
 
 import io.eventuate.tram.inmemory.EventuateTransactionSynchronizationManager;
 
-import javax.inject.Inject;
-import javax.inject.Singleton;
-import javax.transaction.Status;
-import javax.transaction.Synchronization;
-import javax.transaction.SystemException;
-import javax.transaction.TransactionManager;
+import jakarta.inject.Inject;
+import jakarta.inject.Singleton;
+import jakarta.transaction.Status;
+import jakarta.transaction.Synchronization;
+import jakarta.transaction.SystemException;
+import jakarta.transaction.TransactionManager;
 
 @Singleton
 public class EventuateQuarkusTransactionSynchronizationManager implements EventuateTransactionSynchronizationManager {

@@ -4,7 +4,7 @@ import io.eventuate.tram.events.common.DomainEventNameMapping;
 import io.eventuate.tram.events.subscriber.DomainEventDispatcherFactory;
 import io.eventuate.tram.messaging.consumer.MessageConsumer;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 
 @Singleton
 public class TramEventSubscriberConfiguration {

@@ -5,7 +5,7 @@ import io.eventuate.tram.commands.common.CommandNameMapping;
 import io.eventuate.tram.commands.common.DefaultCommandNameMapping;
 import io.quarkus.arc.DefaultBean;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 
 @Singleton
 public class TramCommandCommonConfiguration {

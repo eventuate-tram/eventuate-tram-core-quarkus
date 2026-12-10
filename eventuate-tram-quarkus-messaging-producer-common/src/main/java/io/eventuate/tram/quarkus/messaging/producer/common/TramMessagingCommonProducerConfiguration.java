@@ -6,8 +6,8 @@ import io.eventuate.tram.messaging.producer.MessageProducer;
 import io.eventuate.tram.messaging.producer.common.MessageProducerImpl;
 import io.eventuate.tram.messaging.producer.common.MessageProducerImplementation;
 
-import javax.enterprise.inject.Instance;
-import javax.inject.Singleton;
+import jakarta.enterprise.inject.Instance;
+import jakarta.inject.Singleton;
 import java.util.stream.Collectors;
 
 @Singleton

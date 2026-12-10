@@ -1,9 +1,10 @@
 plugins {
     id "io.quarkus" version "${quarkusVersion}"
-    id 'org.kordamp.gradle.jandex' version '0.6.0'
+    id 'org.kordamp.gradle.jandex' version '2.3.0'
 }
 
 dependencies {
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.14.0"
     api project(":eventuate-tram-quarkus-consumer-jdbc")
 
     testImplementation 'io.quarkus:quarkus-junit5'
