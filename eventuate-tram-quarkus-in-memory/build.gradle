@@ -5,7 +5,7 @@ plugins {
 
 
 dependencies {
-    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.14.0"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
     api "io.eventuate.tram.core:eventuate-tram-in-memory:$eventuateTramVersion"
     api "io.eventuate.tram.core:eventuate-tram-in-memory-test:$eventuateTramVersion"
 

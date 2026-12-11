@@ -4,7 +4,7 @@ plugins {
 }
 
 dependencies {
-    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.14.0"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
     api project(":eventuate-tram-quarkus-consumer-jdbc")
 
     testImplementation 'io.quarkus:quarkus-junit5'

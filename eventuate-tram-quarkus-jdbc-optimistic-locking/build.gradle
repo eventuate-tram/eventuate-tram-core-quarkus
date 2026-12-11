@@ -7,7 +7,7 @@ plugins {
 
 
 dependencies {
-    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.14.0"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
     api project(":eventuate-tram-quarkus-consumer-common")
 
     api "io.eventuate.tram.core:eventuate-tram-optimistic-locking-common-test:$eventuateTramVersion"
